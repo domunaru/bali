@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D'Pondok Warung | Authentic Balinese Dining Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'bali': {
+                            50: '#f6f4f0',
+                            100: '#e8e3db',
+                            200: '#d4c9b8',
+                            300: '#b8a68e',
+                            400: '#a08b6e',
+                            500: '#8b7355',
+                            600: '#6b563f',
+                            700: '#4a3c2e',
+                            800: '#2c241c',
+                            900: '#1a1510',
+                        },
+                        'sage': {
+                            50: '#f4f7f4',
+                            100: '#e3ebe3',
+                            200: '#c5d8c5',
+                            300: '#9ebf9e',
+                            400: '#7aa37a',
+                            500: '#5a855a',
+                            600: '#456a45',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .text-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .text-shadow-lg { text-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); }
+        .menu-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .menu-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .parallax { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
+        .line-through-hover { position: relative; }
+        .line-through-hover::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: currentColor; transition: width 0.3s ease; }
+        .line-through-hover:hover::after { width: 100%; }
+        .image-zoom { overflow: hidden; }
+        .image-zoom img { transition: transform 0.6s ease; }
+        .image-zoom:hover img { transform: scale(1.1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1a1510; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #8b7355; border-radius: 4px; }
+        .loader { border-top-color: #8b7355; -webkit-animation: spinner 1.5s linear infinite; animation: spinner 1.5s linear infinite; }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* New Navigation Styles */
+        .nav-info-bar {
+            transition: all 0.3s ease;
+        }
+        .nav-scrolled .nav-info-bar {
+            height: 0;
+            opacity: 0;
+            overflow: hidden;
+            padding: 0;
+        }
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="font-sans text-bali-800 bg-bali-50 custom-scrollbar">
+
+    <!-- Top Info Bar -->
+    <div id="top-info-bar" class="nav-info-bar bg-bali-900 text-bali-200 text-xs py-2 px-6 border-b border-bali-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-6">
+                <span class="flex items-center gap-2">
+                    <i class="fas fa-map-marker-alt text-bali-400"></i>
+                    J72V+5P Sebatu, Kabupaten Gianyar, Bali
+                </span>
+                <span class="hidden md:flex items-center gap-2">
+                    <i class="fas fa-clock text-bali-400"></i>
+                    Buka: 11.00 - 22.00 WITA
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:+6281234567890" class="flex items-center gap-2 hover:text-white transition">
+                    <i class="fas fa-phone text-bali-400"></i>
+                    +62 812-XXXX-XXXX
+                </a>
+                <div class="flex gap-3 ml-4 border-l border-bali-700 pl-4">
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-bali-900/95 backdrop-blur-md shadow-lg top-0">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-bali-600 rounded-full flex items-center justify-center text-white font-serif text-xl shadow-lg">D</div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl font-bold text-white tracking-wide leading-none">D'Pondok Warung</span>
+                        <span class="text-bali-300 text-xs tracking-wider hidden sm:block">Tegallalang · Bali</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex space-x-1 items-center">
+                    <a href="#home" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg text-sm uppercase tracking-widest font-medium transition">Beranda</a>
+                    <a href="#about" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg text-sm uppercase tracking-widest font-medium transition">Tentang</a>
+
+                    <!-- Menu Dropdown -->
+                    <div class="relative group">
+                        <button class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg text-sm uppercase tracking-widest font-medium transition flex items-center gap-2">
+                            Menu <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="dropdown-menu absolute top-full left-0 mt-2 w-56 bg-bali-800 rounded-xl shadow-2xl border border-bali-700 overflow-hidden">
+                            <a href="#menu" onclick="switchMenu('western')" class="block px-6 py-3 text-bali-200 hover:bg-bali-700 hover:text-white transition text-sm border-b border-bali-700/50">
+                                <i class="fas fa-drumstick-bite w-5"></i> Western Food
+                            </a>
+                            <a href="#menu" onclick="switchMenu('pizza')" class="block px-6 py-3 text-bali-200 hover:bg-bali-700 hover:text-white transition text-sm border-b border-bali-700/50">
+                                <i class="fas fa-pizza-slice w-5"></i> Pizza & Pasta
+                            </a>
+                            <a href="#menu" onclick="switchMenu('mocktail')" class="block px-6 py-3 text-bali-200 hover:bg-bali-700 hover:text-white transition text-sm">
+                                <i class="fas fa-cocktail w-5"></i> Mocktails
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#gallery" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg text-sm uppercase tracking-widest font-medium transition">Galeri</a>
+                    <a href="#contact" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg text-sm uppercase tracking-widest font-medium transition">Lokasi</a>
+
+                    <div class="h-6 w-px bg-bali-700 mx-2"></div>
+
+                    <a href="#contact" class="px-6 py-2.5 bg-bali-600 text-white rounded-full hover:bg-bali-500 transition text-sm uppercase tracking-wider font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        <i class="fas fa-calendar-check mr-2"></i>Reservasi
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl p-2 hover:bg-white/10 rounded-lg transition">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-bali-900/98 backdrop-blur-lg border-t border-bali-800">
+            <div class="px-6 py-6 space-y-4">
+                <div class="pb-4 border-b border-bali-800">
+                    <p class="text-bali-400 text-xs uppercase tracking-wider mb-2">Lokasi</p>
+                    <p class="text-white text-sm"><i class="fas fa-map-marker-alt text-bali-400 mr-2"></i>J72V+5P Sebatu, Kabupaten Gianyar, Bali</p>
+                </div>
+                <a href="#home" class="block text-white/90 hover:text-white text-sm uppercase tracking-widest py-2">Beranda</a>
+                <a href="#about" class="block text-white/90 hover:text-white text-sm uppercase tracking-widest py-2">Tentang</a>
+                <a href="#menu" class="block text-white/90 hover:text-white text-sm uppercase tracking-widest py-2">Menu</a>
+                <a href="#gallery" class="block text-white/90 hover:text-white text-sm uppercase tracking-widest py-2">Galeri</a>
+                <a href="#contact" class="block text-white/90 hover:text-white text-sm uppercase tracking-widest py-2">Lokasi & Kontak</a>
+                <div class="pt-4 border-t border-bali-800">
+                    <a href="#contact" class="block w-full text-center px-6 py-3 bg-bali-600 text-white rounded-full hover:bg-bali-500 transition text-sm uppercase tracking-wider font-medium">
+                        <i class="fas fa-calendar-check mr-2"></i>Reservasi Meja
+                    </a>
+                </div>
+                <div class="flex justify-center gap-6 pt-2">
+                    <a href="#" class="text-bali-400 hover:text-white text-xl transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-bali-400 hover:text-white text-xl transition"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="text-bali-400 hover:text-white text-xl transition"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed nav -->
+    <div class="h-20"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-bali-900/90 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=2838&auto=format&fit=crop" alt="Tegallalang Rice Terrace" class="absolute inset-0 w-full h-full object-cover parallax">
+
+        <div class="relative z-20 text-center px-6 max-w-5xl mx-auto">
+            <div class="mb-6 inline-block">
+                <span class="text-bali-200 text-sm uppercase tracking-[0.3em] font-medium border-t border-b border-bali-300/50 py-2 px-4 block">Sebatu, Tegallalang · Bali</span>
+            </div>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-bold mb-6 text-shadow-lg leading-tight">
+                D'Pondok<br>Warung
+            </h1>
+            <p class="text-bali-100 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed text-shadow">
+                Pengalaman kuliner autentik di tengah keindahan sawah terasering Tegallalang. 
+                Menyajikan harmoni sempurna antara masakan Western dan sentuhan Bali.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#menu" class="px-8 py-4 bg-bali-600 text-white rounded-full hover:bg-bali-500 transition-all duration-300 text-sm uppercase tracking-widest font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Lihat Menu
+                </a>
+                <a href="#contact" class="px-8 py-4 border border-white/30 text-white rounded-full hover:bg-white/10 transition-all duration-300 text-sm uppercase tracking-widest font-medium backdrop-blur-sm">
+                    Reservasi Sekarang
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+            <a href="#about" class="text-white/70 hover:text-white transition">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-bali-50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-sage-100 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4 mt-8">
+                            <div class="image-zoom rounded-2xl overflow-hidden shadow-xl">
+                                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop" alt="Interior Restaurant" class="w-full h-64 object-cover">
+                            </div>
+                            <div class="image-zoom rounded-2xl overflow-hidden shadow-xl">
+                                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop" alt="Dining Experience" class="w-full h-48 object-cover">
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="image-zoom rounded-2xl overflow-hidden shadow-xl">
+                                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=800&auto=format&fit=crop" alt="Food Plating" class="w-full h-48 object-cover">
+                            </div>
+                            <div class="image-zoom rounded-2xl overflow-hidden shadow-xl">
+                                <img src="https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?q=80&w=800&auto=format&fit=crop" alt="Rice Terrace View" class="w-full h-64 object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-bali-800 text-white p-6 rounded-2xl shadow-2xl hidden lg:block">
+                        <p class="font-serif text-3xl font-bold">12+</p>
+                        <p class="text-sm text-bali-200">Tahun Pengalaman</p>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <span class="text-bali-600 font-medium uppercase tracking-widest text-sm mb-4 block">Tentang Kami</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-bali-900 mb-6 leading-tight">
+                        Harmoni Rasa di<br>Tengah Alam Bali
+                    </h2>
+                    <p class="text-bali-600 text-lg leading-relaxed mb-6">
+                        D'Pondok Warung lahir dari cinta mendalam akan keindahan Tegallalang dan hasrat untuk menyajikan pengalaman kuliner yang tak terlupakan. 
+                        Terletak di <strong class="text-bali-800">J72V+5P Sebatu, Kabupaten Gianyar, Bali</strong>, restoran kami menawarkan lebih dari sekadar hidangan—kami menawarkan sebuah perjalanan.
+                    </p>
+                    <p class="text-bali-600 leading-relaxed mb-8">
+                        Setiap hidangan disiapkan dengan bahan-bahan segar lokal, dipadukan dengan teknik memasak Western klasik. 
+                        Dari Tenderloin Steak yang juicy hingga Pizza artisan kami, setiap suapan adalah perayaan cita rasa. 
+                        Nikmati mocktail signature kami sambil menikmati matahari terbenam di atas sawah hijau yang menghampiri.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+                            <i class="fas fa-utensils text-bali-600 text-2xl mb-2"></i>
+                            <p class="font-serif font-bold text-bali-900 text-sm">Western &<br>Local Fusion</p>
+                        </div>
+                        <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+                            <i class="fas fa-leaf text-sage-600 text-2xl mb-2"></i>
+                            <p class="font-serif font-bold text-bali-900 text-sm">Bahan<br>Segar Lokal</p>
+                        </div>
+                        <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+                            <i class="fas fa-wine-glass text-bali-600 text-2xl mb-2"></i>
+                            <p class="font-serif font-bold text-bali-900 text-sm">Mocktail<br>Signature</p>
+                        </div>
+                    </div>
+
+                    <a href="#menu" class="inline-flex items-center gap-2 text-bali-700 font-medium hover:text-bali-500 transition group">
+                        Jelajahi Menu Kami <i class="fas fa-arrow-right transform group-hover:translate-x-2 transition"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-bali-900 relative">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-bali-300 font-medium uppercase tracking-widest text-sm mb-4 block">Kuliner Kami</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">Menu D'Pondok</h2>
+                <p class="text-bali-300 max-w-2xl mx-auto">Setiap hidangan diciptakan dengan passion dan bahan berkualitas tinggi untuk pengalaman bersantap yang sempurna.</p>
+            </div>
+
+            <!-- Menu Tabs -->
+            <div class="flex justify-center mb-12 reveal">
+                <div class="inline-flex bg-bali-800/50 p-1 rounded-full backdrop-blur-sm border border-bali-700/50">
+                    <button onclick="switchMenu('western')" id="tab-western" class="menu-tab px-6 py-3 rounded-full text-sm uppercase tracking-wider font-medium transition-all duration-300 bg-bali-600 text-white shadow-lg">
+                        Western
+                    </button>
+                    <button onclick="switchMenu('pizza')" id="tab-pizza" class="menu-tab px-6 py-3 rounded-full text-sm uppercase tracking-wider font-medium transition-all duration-300 text-bali-300 hover:text-white">
+                        Pizza & Pasta
+                    </button>
+                    <button onclick="switchMenu('mocktail')" id="tab-mocktail" class="menu-tab px-6 py-3 rounded-full text-sm uppercase tracking-wider font-medium transition-all duration-300 text-bali-300 hover:text-white">
+                        Mocktails
+                    </button>
+                </div>
+            </div>
+
+            <!-- Western Menu -->
+            <div id="menu-western" class="menu-content grid md:grid-cols-2 gap-8 reveal">
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">Tenderloin Steak</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">Beef tenderloin, mashed potato, sauté mixed vegetables, and served with black pepper sauce</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">220K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=800&auto=format&fit=crop" alt="Tenderloin Steak" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">Sirloin Steak</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">Grill marinated sirloin steak, French fries, garden salad and red wine sauce</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">220K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1546241072-48010ad2862c?q=80&w=800&auto=format&fit=crop" alt="Sirloin Steak" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">Smoky BBQ Pork Rib</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">BBQ pork rib with home made BBQ sauce, potato wedges and sauté vegetables</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">130K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" alt="BBQ Pork Ribs" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">Savory Bacon & Cheese Chicken</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">Marinated chicken breast with bacon and cheese, served with mashed potato, sauté vegetables and cream mustard sauce</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">95K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=800&auto=format&fit=crop" alt="Chicken Bacon" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60 md:col-span-2">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">Butter Herb Chicken Steak</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">Grill chicken breast, mashed potato, sauté mixed vegetables, creamy garlic butter sauce</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">115K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?q=80&w=800&auto=format&fit=crop" alt="Butter Herb Chicken" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pizza & Pasta Menu -->
+            <div id="menu-pizza" class="menu-content hidden grid md:grid-cols-2 gap-8 reveal">
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">BBQ Chicken Pizza</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">BBQ chicken, tomato, paprika, onion, mozzarella cheese</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">75K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=800&auto=format&fit=crop" alt="BBQ Chicken Pizza" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">Marinara Pizza</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">Sauté seafood, tomato, paprika, onion and mozzarella cheese</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">82K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=800&auto=format&fit=crop" alt="Marinara Pizza" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">Margarita Pizza</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">Tomato, basil and mozzarella cheese</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">57K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1574126154517-d1e0d89e7342?q=80&w=800&auto=format&fit=crop" alt="Margarita Pizza" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">Mix Vegetable Pizza</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">Sautéed mix vegetables, tomato and mozzarella</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">60K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800&auto=format&fit=crop" alt="Vegetable Pizza" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">Carbonara</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">Spaghetti or fettuccini, pork bacon, mushroom, onion, cream sauce, parmesan cheese and garlic bread</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">65K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?q=80&w=800&auto=format&fit=crop" alt="Carbonara" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">Aglio Olio</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">Olive oil, garlic, mix vegetables, parmesan cheese, bread and chopped parsley</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">65K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=800&auto=format&fit=crop" alt="Aglio Olio" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="menu-card bg-bali-800/40 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-8 hover:bg-bali-800/60 md:col-span-2">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white font-bold mb-2">Marinara Pasta</h3>
+                            <p class="text-bali-300 text-sm leading-relaxed">Spaghetti or fettuccini, tomato sauce, mixed seafood, garlic bread and parmesan cheese</p>
+                        </div>
+                        <span class="font-serif text-2xl text-bali-200 font-bold">68K</span>
+                    </div>
+                    <div class="w-full h-48 rounded-xl overflow-hidden mt-4 image-zoom">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?q=80&w=800&auto=format&fit=crop" alt="Marinara Pasta" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mocktails Menu -->
+            <div id="menu-mocktail" class="menu-content hidden grid md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+                <div class="menu-card bg-gradient-to-br from-bali-800/60 to-bali-900/60 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-6 hover:bg-bali-800/80 group">
+                    <div class="w-full h-56 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop" alt="Lemongrass Mocktail" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-bali-600 text-white px-3 py-1 rounded-full text-sm font-bold">IDR 40K</div>
+                    </div>
+                    <h3 class="font-serif text-xl text-white font-bold mb-2">Lemongrass</h3>
+                    <p class="text-bali-300 text-sm">Lemongrass, Ginger Top with Sprite</p>
+                </div>
+
+                <div class="menu-card bg-gradient-to-br from-bali-800/60 to-bali-900/60 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-6 hover:bg-bali-800/80 group">
+                    <div class="w-full h-56 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop&sat=-100" alt="Mint Lemonade" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" style="filter: hue-rotate(90deg);">
+                        <div class="absolute top-4 right-4 bg-bali-600 text-white px-3 py-1 rounded-full text-sm font-bold">IDR 40K</div>
+                    </div>
+                    <h3 class="font-serif text-xl text-white font-bold mb-2">Mint Lemonade</h3>
+                    <p class="text-bali-300 text-sm">Mint Leaves, Lime Juice, Top with Sprite</p>
+                </div>
+
+                <div class="menu-card bg-gradient-to-br from-bali-800/60 to-bali-900/60 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-6 hover:bg-bali-800/80 group">
+                    <div class="w-full h-56 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1486947799489-3f3d6f8a4296?q=80&w=600&auto=format&fit=crop" alt="Virgin Strawberry Mojito" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 right-4 bg-bali-600 text-white px-3 py-1 rounded-full text-sm font-bold">IDR 45K</div>
+                    </div>
+                    <h3 class="font-serif text-xl text-white font-bold mb-2">Virgin Strawberry Mojito</h3>
+                    <p class="text-bali-300 text-sm">Strawberry Pure, Lime Juice, Mint, Sprite</p>
+                </div>
+
+                <div class="menu-card bg-gradient-to-br from-bali-800/60 to-bali-900/60 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-6 hover:bg-bali-800/80 group">
+                    <div class="w-full h-56 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop" alt="Ginger Berry" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" style="filter: hue-rotate(180deg) saturate(1.5);">
+                        <div class="absolute top-4 right-4 bg-bali-600 text-white px-3 py-1 rounded-full text-sm font-bold">IDR 45K</div>
+                    </div>
+                    <h3 class="font-serif text-xl text-white font-bold mb-2">Ginger Berry</h3>
+                    <p class="text-bali-300 text-sm">Ginger, Strawberry Pure, Lime Juice, Sprite</p>
+                </div>
+
+                <div class="menu-card bg-gradient-to-br from-bali-800/60 to-bali-900/60 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-6 hover:bg-bali-800/80 group">
+                    <div class="w-full h-56 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop" alt="Virgin Mojito" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" style="filter: hue-rotate(45deg);">
+                        <div class="absolute top-4 right-4 bg-bali-600 text-white px-3 py-1 rounded-full text-sm font-bold">IDR 35K</div>
+                    </div>
+                    <h3 class="font-serif text-xl text-white font-bold mb-2">Virgin Mojito</h3>
+                    <p class="text-bali-300 text-sm">Lime Juice, Mint, Simple Syrup, Sprite</p>
+                </div>
+
+                <div class="menu-card bg-gradient-to-br from-bali-800/60 to-bali-900/60 backdrop-blur-sm border border-bali-700/30 rounded-2xl p-6 hover:bg-bali-800/80 group">
+                    <div class="w-full h-56 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop" alt="Lemon Squash" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" style="filter: brightness(1.2) saturate(0.8);">
+                        <div class="absolute top-4 right-4 bg-bali-600 text-white px-3 py-1 rounded-full text-sm font-bold">IDR 35K</div>
+                    </div>
+                    <h3 class="font-serif text-xl text-white font-bold mb-2">Lemon Squash</h3>
+                    <p class="text-bali-300 text-sm">Lime Juice, Simple Syrup, Sprite</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-bali-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-bali-600 font-medium uppercase tracking-widest text-sm mb-4 block">Momen Kami</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-bali-900 mb-4">Galeri D'Pondok</h2>
+                <p class="text-bali-600 max-w-2xl mx-auto">Suasana hangat dan pemandangan menakjubkan yang menanti Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                <div class="col-span-2 row-span-2 image-zoom rounded-2xl overflow-hidden shadow-xl relative group">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200&auto=format&fit=crop" alt="Rice Terrace View" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-6">
+                        <p class="text-white font-serif text-xl">Pemandangan Sawah Tegallalang</p>
+                    </div>
+                </div>
+                <div class="image-zoom rounded-2xl overflow-hidden shadow-lg relative group h-64">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=600&auto=format&fit=crop" alt="Fine Dining" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-4">
+                        <p class="text-white font-serif">Fine Dining Setup</p>
+                    </div>
+                </div>
+                <div class="image-zoom rounded-2xl overflow-hidden shadow-lg relative group h-64">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=600&auto=format&fit=crop" alt="Food Plating" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-4">
+                        <p class="text-white font-serif">Artisan Plating</p>
+                    </div>
+                </div>
+                <div class="image-zoom rounded-2xl overflow-hidden shadow-lg relative group h-64">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=600&auto=format&fit=crop" alt="Restaurant Interior" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-4">
+                        <p class="text-white font-serif">Interior Elegan</p>
+                    </div>
+                </div>
+                <div class="image-zoom rounded-2xl overflow-hidden shadow-lg relative group h-64">
+                    <img src="https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?q=80&w=600&auto=format&fit=crop" alt="Cocktails" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-4">
+                        <p class="text-white font-serif">Signature Mocktails</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation & Contact -->
+    <section id="contact" class="py-24 bg-bali-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Background">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <span class="text-bali-300 font-medium uppercase tracking-widest text-sm mb-4 block">Kunjungi Kami</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-6">Reservasi & Lokasi</h2>
+                    <p class="text-bali-300 text-lg mb-8 leading-relaxed">
+                        Nikmati pengalaman bersantap yang tak terlupakan dengan pemandangan sawah yang menakjubkan. 
+                        Reservasi direkomendasikan untuk dinner dan weekend.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 bg-bali-800/40 p-4 rounded-xl border border-bali-700/30">
+                            <div class="w-12 h-12 bg-bali-700 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-bali-300 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-lg font-bold mb-1">Alamat Lengkap</h4>
+                                <p class="text-bali-300">J72V+5P Sebatu, Tegallalang</p>
+                                <p class="text-bali-300">Kabupaten Gianyar, Bali, Indonesia</p>
+                                <a href="https://maps.google.com/?q=J72V+5P+Sebatu+Gianyar+Bali" target="_blank" class="inline-flex items-center gap-2 text-bali-400 hover:text-white text-sm mt-2 transition">
+                                    <i class="fas fa-external-link-alt"></i> Buka di Google Maps
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-bali-800/40 p-4 rounded-xl border border-bali-700/30">
+                            <div class="w-12 h-12 bg-bali-700 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-bali-300 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-lg font-bold mb-1">Jam Operasional</h4>
+                                <p class="text-bali-300">Senin - Minggu: 11.00 - 22.00 WITA</p>
+                                <p class="text-bali-400 text-sm mt-1"><i class="fas fa-info-circle mr-1"></i> Reservasi direkomendasikan untuk dinner</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-bali-800/40 p-4 rounded-xl border border-bali-700/30">
+                            <div class="w-12 h-12 bg-bali-700 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-bali-300 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-lg font-bold mb-1">Kontak</h4>
+                                <p class="text-bali-300">+62 812-XXXX-XXXX</p>
+                                <p class="text-bali-300">dpondokwarung@email.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-bali-800 rounded-full flex items-center justify-center text-bali-300 hover:bg-bali-600 hover:text-white transition shadow-lg">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-bali-800 rounded-full flex items-center justify-center text-bali-300 hover:bg-bali-600 hover:text-white transition shadow-lg">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-bali-800 rounded-full flex items-center justify-center text-bali-300 hover:bg-bali-600 hover:text-white transition shadow-lg">
+                            <i class="fab fa-tripadvisor text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reveal bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-8">
+                    <h3 class="font-serif text-2xl text-white font-bold mb-6">Form Reservasi</h3>
+                    <form id="reservationForm" class="space-y-4" onsubmit="handleReservation(event)">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-bali-300 text-sm mb-2">Nama Lengkap</label>
+                                <input type="text" required class="w-full bg-bali-800/50 border border-bali-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-bali-500 transition" placeholder="Nama Anda">
+                            </div>
+                            <div>
+                                <label class="block text-bali-300 text-sm mb-2">Nomor Telepon</label>
+                                <input type="tel" required class="w-full bg-bali-800/50 border border-bali-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-bali-500 transition" placeholder="+62...">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-bali-300 text-sm mb-2">Tanggal</label>
+                                <input type="date" required class="w-full bg-bali-800/50 border border-bali-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-bali-500 transition">
+                            </div>
+                            <div>
+                                <label class="block text-bali-300 text-sm mb-2">Waktu</label>
+                                <select required class="w-full bg-bali-800/50 border border-bali-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-bali-500 transition">
+                                    <option value="">Pilih Waktu</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="20:00">20:00</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-bali-300 text-sm mb-2">Jumlah Tamu</label>
+                            <select required class="w-full bg-bali-800/50 border border-bali-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-bali-500 transition">
+                                <option value="">Pilih Jumlah</option>
+                                <option value="2">2 Orang</option>
+                                <option value="4">4 Orang</option>
+                                <option value="6">6 Orang</option>
+                                <option value="8">8+ Orang</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-bali-300 text-sm mb-2">Catatan Khusus</label>
+                            <textarea rows="3" class="w-full bg-bali-800/50 border border-bali-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-bali-500 transition" placeholder="Permintaan khusus, alergi, dll..."></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full bg-bali-600 text-white py-4 rounded-xl hover:bg-bali-500 transition duration-300 font-medium uppercase tracking-wider text-sm shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            Konfirmasi Reservasi
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-bali-950 py-12 border-t border-bali-900">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-bali-700 rounded-full flex items-center justify-center text-white font-serif">D</div>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-white block">D'Pondok Warung</span>
+                        <span class="text-bali-400 text-xs">J72V+5P Sebatu, Kabupaten Gianyar, Bali</span>
+                    </div>
+                </div>
+                <div class="text-bali-400 text-sm text-center md:text-right">
+                    <p> Tegallalang, Bali. All rights reserved.</p>
+                    <p class="mt-1">Crafted with passion for authentic Balinese dining.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+        <div class="bg-bali-800 border border-bali-700 rounded-3xl p-8 max-w-md mx-4 text-center transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <div class="w-16 h-16 bg-sage-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check text-white text-2xl"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-white font-bold mb-2">Reservasi Berhasil!</h3>
+            <p class="text-bali-300 mb-6">Terima kasih telah memilih D'Pondok Warung. Kami akan mengkonfirmasi reservasi Anda segera.</p>
+            <button onclick="closeModal()" class="px-6 py-3 bg-bali-600 text-white rounded-full hover:bg-bali-500 transition text-sm uppercase tracking-wider font-medium">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const topBar = document.getElementById('top-info-bar');
+
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-xl');
+                if (topBar) {
+                    topBar.style.height = '0';
+                    topBar.style.opacity = '0';
+                    topBar.style.overflow = 'hidden';
+                    topBar.style.padding = '0';
+                }
+            } else {
+                navbar.classList.remove('shadow-xl');
+                if (topBar) {
+                    topBar.style.height = '';
+                    topBar.style.opacity = '1';
+                    topBar.style.overflow = '';
+                    topBar.style.padding = '';
+                }
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80; // Height of fixed nav
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    mobileMenu.classList.add('hidden');
+                    // Reset icon
+                    const icon = mobileBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Menu switching
+        function switchMenu(category) {
+            // Hide all menus
+            document.querySelectorAll('.menu-content').forEach(menu => {
+                menu.classList.add('hidden');
+            });
+            // Show selected
+            document.getElementById(`menu-${category}`).classList.remove('hidden');
+
+            // Update tabs
+            document.querySelectorAll('.menu-tab').forEach(tab => {
+                tab.classList.remove('bg-bali-600', 'text-white', 'shadow-lg');
+                tab.classList.add('text-bali-300');
+            });
+            document.getElementById(`tab-${category}`).classList.add('bg-bali-600', 'text-white', 'shadow-lg');
+            document.getElementById(`tab-${category}`).classList.remove('text-bali-300');
+
+            // Scroll to menu section
+            const menuSection = document.getElementById('menu');
+            const offset = 80;
+            const targetPosition = menuSection.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Reservation form handling
+        function handleReservation(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerText;
+
+            btn.innerHTML = '<div class="loader w-5 h-5 border-2 border-white rounded-full mx-auto"></div>';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.disabled = false;
+                showModal();
+                document.getElementById('reservationForm').reset();
+            }, 1500);
+        }
+
+        function showModal() {
+            const modal = document.getElementById('successModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.parallax');
+            if (parallax && scrolled < window.innerHeight) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
